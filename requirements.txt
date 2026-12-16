@@ -1,0 +1,4 @@
+PySide6-Essentials>=6.6
+pyftpdlib>=1.5.9
+pyOpenSSL>=25.0
+cryptography>=43

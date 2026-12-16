@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+  <!-- SonyCamLink アイコン（小: 20px。125% 表示の小さいアイコン用） -->
+  <rect x="0" y="0" width="20" height="20" rx="4" fill="#1f6feb"/>
+  <g shape-rendering="crispEdges" fill="#ffffff">
+    <rect x="4" y="4" width="5" height="2"/>
+    <rect x="1" y="6" width="12" height="9"/>
+  </g>
+  <rect x="5" y="8" width="4" height="4" fill="#1f6feb" shape-rendering="crispEdges"/>
+  <path d="M14 6 L18.5 10.5 L14 15 Z" fill="#ffffff"/>
+</svg>

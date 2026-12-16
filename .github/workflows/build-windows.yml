@@ -1,0 +1,38 @@
+name: build-windows
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt pyinstaller pytest pillow
+      - run: python -m pytest -q tests
+      - run: python tools\make_version_info.py version_info.txt
+      - run: pyinstaller --noconfirm --clean --windowed --name SonyCamLink --version-file version_info.txt --icon assets\icon.ico --add-data "assets;assets" --hidden-import sonycamlink.gui run_app.py
+      - run: python tools\collect_licenses.py dist\SonyCamLink\licenses
+      - name: Smoke test (frozen exe)
+        shell: pwsh
+        run: |
+          $p = Start-Process dist\SonyCamLink\SonyCamLink.exe -ArgumentList "--cleanup" -PassThru -Wait
+          if ($p.ExitCode -ne 0) { throw "cleanup exit code $($p.ExitCode)" }
+      - name: Installer (Inno Setup)
+        shell: pwsh
+        run: |
+          $ver = python -c "import sonycamlink;print(sonycamlink.__version__)"
+          if (-not (Get-Command iscc -ErrorAction SilentlyContinue)) { choco install innosetup -y --no-progress }
+          $iscc = (Get-Command iscc -ErrorAction SilentlyContinue).Source
+          if (-not $iscc) { $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" }
+          & $iscc "/DAppVersion=$ver" installer\SonyCamLink.iss
+          if ($LASTEXITCODE -ne 0) { throw "ISCC failed" }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SonyCamLink-windows
+          path: |
+            dist/SonyCamLink
+            dist/SonyCamLink-Setup-*.exe

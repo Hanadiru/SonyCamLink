@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- SonyCamLink アイコン（大: 40px 以上）。カメラの写真をパソコンへ -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a8ff7"/><stop offset="1" stop-color="#1d5bd3"/></linearGradient>
+    <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bcd6ff"/><stop offset="1" stop-color="#7fb0ff"/></linearGradient>
+  </defs>
+  <rect x="12" y="12" width="232" height="232" rx="54" fill="url(#bg)"/>
+  <!-- カメラ -->
+  <path d="M60 74 h40 l8 14 h22 a14 14 0 0 1 14 14 v58 a14 14 0 0 1 -14 14 H42 a14 14 0 0 1 -14 -14 v-58 a14 14 0 0 1 14 -14 h10z" fill="#ffffff"/>
+  <circle cx="86" cy="131" r="29" fill="#1d5bd3"/>
+  <circle cx="86" cy="131" r="16" fill="url(#scr)"/>
+  <circle cx="80" cy="125" r="5" fill="#ffffff" opacity="0.9"/>
+  <circle cx="128" cy="104" r="6" fill="#bcd6ff"/>
+  <!-- 矢印 -->
+  <path d="M152 118 h20 v-16 l28 26 l-28 26 v-16 h-20z" fill="#ffffff"/>
+  <!-- パソコン -->
+  <rect x="168" y="164" width="64" height="44" rx="7" fill="#ffffff"/>
+  <rect x="175" y="171" width="50" height="30" rx="3" fill="url(#scr)"/>
+  <rect x="194" y="208" width="12" height="9" fill="#ffffff"/>
+  <rect x="184" y="215" width="32" height="7" rx="3.5" fill="#ffffff"/>
+</svg>

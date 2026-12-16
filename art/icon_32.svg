@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- SonyCamLink アイコン（中: 24〜32px）。細部を省き、カメラと矢印だけ -->
+  <rect x="0.5" y="0.5" width="31" height="31" rx="7" fill="#1f6feb"/>
+  <path d="M8 8 h5 l1 2 h4 a2 2 0 0 1 2 2 v10 a2 2 0 0 1 -2 2 H4 a2 2 0 0 1 -2 -2 v-10 a2 2 0 0 1 2 -2 h2z" fill="#ffffff"/>
+  <circle cx="11" cy="17" r="4.5" fill="#1f6feb"/>
+  <circle cx="11" cy="17" r="2" fill="#a9c9ff"/>
+  <path d="M21 14.5 h3 v-3.5 l6 6 l-6 6 v-3.5 h-3z" fill="#ffffff"/>
+</svg>
